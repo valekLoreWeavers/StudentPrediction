@@ -1,0 +1,75 @@
+@model List<WebApplication2.Models.StudentRecord>
+
+@{
+    ViewData["Title"] = "Результати прогнозування";
+}
+
+<h2 class="mb-4">Результати прогнозування</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-warning">
+        Немає даних для відображення.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Вік</th>
+                <th>Стать</th>
+                <th>Mjob</th>
+                <th>Fjob</th>
+                <th>G1</th>
+                <th>G2</th>
+                <th>Прогнозований G3</th>
+                <th>Рівень успішності</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var student in Model)
+        {
+            var gradeLevel = "Середній";
+            var rowClass = "";
+
+            if (student.PredictedG3.HasValue)
+            {
+                if (student.PredictedG3.Value >= 15)
+                {
+                    gradeLevel = "Високий";
+                    rowClass = "table-success";
+                }
+                else if (student.PredictedG3.Value < 10)
+                {
+                    gradeLevel = "Низький";
+                    rowClass = "table-danger";
+                }
+                else
+                {
+                    gradeLevel = "Середній";
+                    rowClass = "table-warning";
+                }
+            }
+
+            <tr class="@rowClass">
+                <td>@student.Id</td>
+                <td>@student.Age</td>
+                <td>@student.Sex</td>
+                <td>@student.Mjob</td>
+                <td>@student.Fjob</td>
+                <td>@student.G1</td>
+                <td>@student.G2</td>
+                <td>@(student.PredictedG3?.ToString("0.00") ?? "—")</td>
+                <td>@gradeLevel</td>
+            </tr>
+        }
+        </tbody>
+    </table>
+
+    <div class="mt-3">
+        <a asp-controller="Students" asp-action="Index" class="btn btn-secondary">Назад до журналу</a>
+        <a asp-action="Index" class="btn btn-primary">Назад до прогнозування</a>
+    </div>
+}

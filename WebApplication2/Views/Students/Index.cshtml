@@ -1,0 +1,65 @@
+@model WebApplication2.ViewModels.StudentListViewModel
+
+@{
+    ViewData["Title"] = "Журнал студентів";
+}
+
+<h2 class="mb-4">Журнал студентів</h2>
+
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-success">Додати студента</a>
+    <a asp-controller="Prediction" asp-action="Index" class="btn btn-warning">Перейти до прогнозування</a>
+</div>
+
+<p>
+    <strong>Усього студентів:</strong> @Model.TotalCount
+</p>
+
+@if (Model.Students == null || !Model.Students.Any())
+{
+    <div class="alert alert-info">
+        Поки що студентів немає. Додай хоча б 10 записів для виконання умови завдання.
+    </div>
+}
+else
+{
+    <table class="table table-bordered table-striped align-middle">
+        <thead class="table-light">
+        <tr>
+            <th>ID</th>
+            <th>Вік</th>
+            <th>Стать</th>
+            <th>Mjob</th>
+            <th>Fjob</th>
+            <th>G1</th>
+            <th>G2</th>
+            <th>Прогноз G3</th>
+            <th>Дії</th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var student in Model.Students)
+        {
+            <tr>
+                <td>@student.Id</td>
+                <td>@student.Age</td>
+                <td>@student.Sex</td>
+                <td>@student.Mjob</td>
+                <td>@student.Fjob</td>
+                <td>@student.G1</td>
+                <td>@student.G2</td>
+                <td>
+                    @(student.PredictedG3.HasValue
+                        ? student.PredictedG3.Value.ToString("0.00")
+                        : "—")
+                </td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@student.Id" class="btn btn-sm btn-info">
+                        Деталі
+                    </a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

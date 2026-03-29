@@ -1,0 +1,69 @@
+@model List<WebApplication2.Models.StudentRecord>
+
+@{
+    ViewData["Title"] = "Прогнозування";
+}
+
+<h2 class="mb-4">Прогнозування успішності</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <div class="alert alert-warning">
+        У журналі ще немає студентів. Спочатку додай студентів.
+    </div>
+
+    <a asp-controller="Students" asp-action="Create" class="btn btn-primary">
+        Додати студента
+    </a>
+}
+else
+{
+    <div class="alert alert-info">
+        Натисни кнопку нижче, щоб обчислити прогнозовану підсумкову оцінку G3 для всіх студентів.
+    </div>
+
+    <form asp-action="PredictAll" method="post" class="mb-4">
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">Спрогнозувати для всіх</button>
+    </form>
+
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+            <tr>
+                <th>ID</th>
+                <th>Вік</th>
+                <th>Стать</th>
+                <th>Освіта матері</th>
+                <th>Освіта батька</th>
+                <th>Навчання</th>
+                <th>Невдачі</th>
+                <th>Пропуски</th>
+                <th>G1</th>
+                <th>G2</th>
+                <th>Поточний прогноз G3</th>
+            </tr>
+        </thead>
+        <tbody>
+        @foreach (var student in Model)
+        {
+            <tr>
+                <td>@student.Id</td>
+                <td>@student.Age</td>
+                <td>@student.Sex</td>
+                <td>@student.Medu</td>
+                <td>@student.Fedu</td>
+                <td>@student.StudyTime</td>
+                <td>@student.Failures</td>
+                <td>@student.Absences</td>
+                <td>@student.G1</td>
+                <td>@student.G2</td>
+                <td>
+                    @(student.PredictedG3.HasValue
+                        ? student.PredictedG3.Value.ToString("0.00")
+                        : "—")
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

@@ -1,0 +1,31 @@
+@model WebApplication2.Models.StudentRecord
+
+@{
+    ViewData["Title"] = "Деталі студента";
+}
+
+<h2 class="mb-4">Деталі студента</h2>
+
+<div class="card">
+    <div class="card-body">
+        <p><strong>ID:</strong> @Model.Id</p>
+        <p><strong>Вік:</strong> @Model.Age</p>
+        <p><strong>Стать:</strong> @Model.Sex</p>
+        <p><strong>Освіта матері:</strong> @Model.Medu</p>
+        <p><strong>Освіта батька:</strong> @Model.Fedu</p>
+        <p><strong>Професія матері:</strong> @Model.Mjob</p>
+        <p><strong>Професія батька:</strong> @Model.Fjob</p>
+        <p><strong>Час на навчання:</strong> @Model.StudyTime</p>
+        <p><strong>Невдачі:</strong> @Model.Failures</p>
+        <p><strong>Інтернет:</strong> @Model.Internet</p>
+        <p><strong>Вища освіта:</strong> @Model.Higher</p>
+        <p><strong>Пропуски:</strong> @Model.Absences</p>
+        <p><strong>G1:</strong> @Model.G1</p>
+        <p><strong>G2:</strong> @Model.G2</p>
+        <p><strong>Прогнозований G3:</strong> @(Model.PredictedG3?.ToString("0.00") ?? "Ще не обчислено")</p>
+    </div>
+</div>
+
+<div class="mt-3">
+    <a asp-action="Index" class="btn btn-secondary">Назад</a>
+</div>

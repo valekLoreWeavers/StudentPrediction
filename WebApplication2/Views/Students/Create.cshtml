@@ -1,0 +1,163 @@
+@model WebApplication2.ViewModels.StudentCreateViewModel
+
+@{
+    ViewData["Title"] = "Додати студента";
+}
+
+<h2 class="mb-4">Додати студента</h2>
+
+<form asp-action="Create" method="post">
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Age" class="form-label">Вік</label>
+            <input asp-for="Age" class="form-control" />
+            <span asp-validation-for="Age" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Sex" class="form-label">Стать</label>
+            <select asp-for="Sex" class="form-select">
+                <option value="">Оберіть стать</option>
+                <option value="F">F</option>
+                <option value="M">M</option>
+            </select>
+            <span asp-validation-for="Sex" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Medu" class="form-label">Освіта матері (0-4)</label>
+            <select asp-for="Medu" class="form-select">
+                <option value="">Оберіть</option>
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+            </select>
+            <span asp-validation-for="Medu" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Fedu" class="form-label">Освіта батька (0-4)</label>
+            <select asp-for="Fedu" class="form-select">
+                <option value="">Оберіть</option>
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+            </select>
+            <span asp-validation-for="Fedu" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Mjob" class="form-label">Професія матері</label>
+            <select asp-for="Mjob" class="form-select">
+                <option value="">Оберіть</option>
+                <option value="teacher">teacher</option>
+                <option value="health">health</option>
+                <option value="services">services</option>
+                <option value="at_home">at_home</option>
+                <option value="other">other</option>
+            </select>
+            <span asp-validation-for="Mjob" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Fjob" class="form-label">Професія батька</label>
+            <select asp-for="Fjob" class="form-select">
+                <option value="">Оберіть</option>
+                <option value="teacher">teacher</option>
+                <option value="health">health</option>
+                <option value="services">services</option>
+                <option value="at_home">at_home</option>
+                <option value="other">other</option>
+            </select>
+            <span asp-validation-for="Fjob" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-4 mb-3">
+            <label asp-for="StudyTime" class="form-label">Час на навчання (1-4)</label>
+            <select asp-for="StudyTime" class="form-select">
+                <option value="">Оберіть</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+            </select>
+            <span asp-validation-for="StudyTime" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label asp-for="Failures" class="form-label">Кількість невдач (0-4)</label>
+            <select asp-for="Failures" class="form-select">
+                <option value="">Оберіть</option>
+                <option value="0">0</option>
+                <option value="1">1</option>
+                <option value="2">2</option>
+                <option value="3">3</option>
+                <option value="4">4</option>
+            </select>
+            <span asp-validation-for="Failures" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-4 mb-3">
+            <label asp-for="Absences" class="form-label">Пропуски</label>
+            <input asp-for="Absences" class="form-control" />
+            <span asp-validation-for="Absences" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Internet" class="form-label">Інтернет вдома</label>
+            <select asp-for="Internet" class="form-select">
+                <option value="">Оберіть</option>
+                <option value="yes">yes</option>
+                <option value="no">no</option>
+            </select>
+            <span asp-validation-for="Internet" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="Higher" class="form-label">Планує вищу освіту</label>
+            <select asp-for="Higher" class="form-select">
+                <option value="">Оберіть</option>
+                <option value="yes">yes</option>
+                <option value="no">no</option>
+            </select>
+            <span asp-validation-for="Higher" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="G1" class="form-label">Оцінка G1</label>
+            <input asp-for="G1" class="form-control" />
+            <span asp-validation-for="G1" class="text-danger"></span>
+        </div>
+
+        <div class="col-md-6 mb-3">
+            <label asp-for="G2" class="form-label">Оцінка G2</label>
+            <input asp-for="G2" class="form-control" />
+            <span asp-validation-for="G2" class="text-danger"></span>
+        </div>
+    </div>
+
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Зберегти</button>
+        <a asp-action="Index" class="btn btn-secondary">Назад</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
